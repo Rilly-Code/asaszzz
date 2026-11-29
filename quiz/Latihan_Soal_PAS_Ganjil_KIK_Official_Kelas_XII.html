@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Soal PAS Ganjil KIK Kelas XII</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F2F3F9;--surface:#FFFFFF;--ink:#1B1D2A;--muted:#5D6178;--line:#D9DBE8;
+  --accent:#4F5BA6;--accent-ink:#FFFFFF;--ok:#1E7F5C;--ok-bg:#E3F4EC;--bad:#B3372F;--bad-bg:#FBE8E6;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14151F;--surface:#1D1F2E;--ink:#ECEDF6;--muted:#A3A7BF;--line:#33364B;
+    --accent:#8F9BE6;--accent-ink:#14151F;--ok:#5FD3A0;--ok-bg:#16332A;--bad:#FF8F86;--bad-bg:#3A1E1D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14151F;--surface:#1D1F2E;--ink:#ECEDF6;--muted:#A3A7BF;--line:#33364B;
+  --accent:#8F9BE6;--accent-ink:#14151F;--ok:#5FD3A0;--ok-bg:#16332A;--bad:#FF8F86;--bad-bg:#3A1E1D;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.875rem;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.q{font-size:1.125rem;font-weight:700;margin:0 0 16px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt b{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--accent)}
+.opt.sel b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad b{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hint,.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.hint{background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+.fb.ok{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:2px}
+.score{font-size:3rem;font-weight:700;line-height:1;margin:4px 0 8px}
+.miss{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.miss li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.miss li span{display:block;color:var(--ok);font-weight:700;margin-top:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Latihan Soal PAS Ganjil KIK Kelas XII</h1>
+  <p class="sub">46 soal: Talent Mapping, Design Thinking, tahap usaha, laporan keuangan, budaya kerja, dan peluang usaha</p>
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="count"></span><span id="pts"></span></div>
+    <div class="card">
+      <p class="q" id="prompt"></p>
+      <div class="opts" id="opts"></div>
+      <div class="hint" id="hint" hidden></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="row">
+        <button class="btn ghost" id="hintBtn" type="button">Lihat petunjuk</button>
+        <button class="btn" id="check" type="button" hidden>Periksa jawaban</button>
+        <button class="btn" id="next" type="button" hidden>Lanjut</button>
+      </div>
+    </div>
+  </div>
+  <div id="result" class="card" hidden>
+    <p class="sub" style="margin:0">Skor akhir</p>
+    <div class="score" id="final"></div>
+    <p id="verdict" style="margin:0"></p>
+    <ul class="miss" id="miss"></ul>
+    <div class="row"><button class="btn" id="again" type="button">Ulangi kuis</button></div>
+  </div>
+</main>
+<script>
+var Q=[
+{"q": "Manakah yang merupakan 4 Domain Utama Karakter Personal dalam Talent Mapping?\n(1) Thinking (Berpikir Logis & Analitis)\n(2) Creating (Imajinatif & Inovatif Visual)\n(3) Influencing (Persuasif & Komunikatif)\n(4) Relating (Empati & Harmonisasi Hubungan)", "o": ["(1), (2), (3), dan (4) benar", "(1) dan (3) benar", "(2) dan (4) benar", "(1) saja benar", "Semua salah"], "a": 0, "e": "Empat domain karakter personal dalam Talent Mapping: Thinking, Creating, Influencing, dan Relating. Keempatnya benar."},
+{"q": "Rumus pembentukan Kekuatan Utama seseorang dalam Talent Mapping adalah:", "o": ["Bakat (Potensi Alami Bawaan) + Keterampilan (Kemampuan Teknis Dipelajari) = Kekuatan Utama", "Keterampilan × Jumlah Modal = Kekuatan Utama", "Bakat − Beban Kerja = Kekuatan Utama", "Pendidikan Formal + IPK Tinggi = Kekuatan Utama", "Jabatan Manajemen + Utang Usaha = Kekuatan Utama"], "a": 0, "e": "Kekuatan Utama terbentuk dari Bakat (potensi alami) ditambah Keterampilan (kemampuan yang dipelajari)."},
+{"q": "Pernyataan manakah yang paling akurat membedakan Bakat dan Keterampilan?", "o": ["Bakat adalah potensi alami bawaan yang berulang secara intuitif, sedangkan Keterampilan adalah kemampuan teknis yang dipelajari melalui latihan", "Bakat harus dibeli dengan biaya mahal, Keterampilan dibawa sejak lahir", "Bakat hanya dimiliki oleh pendiri usaha, Keterampilan milik karyawan", "Bakat mudah hilang, Keterampilan bersifat permanen tanpa latihan", "Keduanya memiliki arti yang persis sama dalam akuntansi"], "a": 0, "e": "Bakat adalah potensi alami bawaan yang muncul berulang secara intuitif, sedangkan keterampilan dipelajari lewat latihan."},
+{"q": "Mengapa pendekatan Design Thinking disebut sebagai pendekatan pemecahan masalah humancentered?", "o": ["Mengutamakan pemahaman mendalam tentang kebutuhan, keluhan, dan harapan calon pengguna produk secara langsung di lapangan", "Berfokus pada penentuan harga murah tanpa mempedulikan fitur", "Menekankan keputusan mutlak pimpinan perusahaan tanpa riset pasar", "Menggunakan teknologi canggih tanpa menguji kemudahan pengguna", "Berfokus pada keuntungan finansial jangka pendek perusahaan"], "a": 0, "e": "Design Thinking human-centered karena berangkat dari pemahaman mendalam kebutuhan, keluhan, dan harapan calon pengguna."},
+{"q": "Urutan alur kerja 5 tahapan Design Thinking yang tepat adalah:", "o": ["Empathize -> Define -> Ideate -> Prototype -> Test", "Define -> Empathize -> Prototype -> Ideate -> Test", "Ideate -> Prototype -> Empathize -> Define -> Test", "Prototype -> Test -> Empathize -> Define -> Ideate", "Empathize -> Ideate -> Define -> Test -> Prototype"], "a": 0, "e": "Urutan lima tahap Design Thinking: Empathize, Define, Ideate, Prototype, Test."},
+{"q": "Tim RPL melakukan wawancara langsung dan observasi mendalam kepada pedagang pasar untuk memahami kesulitan mereka dalam mencatat transaksi harian. Kegiatan ini berada pada tahap:", "o": ["Empathize", "Define", "Ideate", "Prototype", "Test"], "a": 0, "e": "Wawancara dan observasi langsung untuk memahami kesulitan pengguna adalah tahap Empathize."},
+{"q": "Setelah menganalisis hasil riset lapangan, tim merumuskan pernyataan masalah utama (problem statement): \"Pedagang pasar membutuhkan sistem pencatatan keuangan digital yang simpel dan dapat beroperasi tanpa jaringan internet.\" Tahapan ini dinamakan:", "o": ["Define", "Empathize", "Ideate", "Prototype", "Test"], "a": 0, "e": "Merumuskan pernyataan masalah dari hasil riset adalah tahap Define."},
+{"q": "Apakah makna strategis dari prinsip \"Fail Early, Fail Cheap\" dalam pembuatan prototipe?", "o": ["Menemukan kegagalan atau kesalahan desain pada prototipe sketsa murah di awal jauh lebih efisien daripada gagal saat produk sudah diproduksi massal dengan biaya tinggi", "Membuat produk murah dengan kualitas buruk agar cepat rusak", "Mengabaikan masukan pengguna agar biaya pembuatan prototipe nol", "Menjual produk cacat kepada konsumen awal untuk hemat modal", "Menghentikan pengembangan produk setelah uji coba pertama"], "a": 0, "e": "Fail Early, Fail Cheap: kesalahan ditemukan di prototipe murah sejak awal, jauh lebih hemat daripada setelah produksi massal."},
+{"q": "Mengapa masukan pengguna berbasis perbaikan (feedback konstruktif) sangat krusial dalam iterasi prototipe?", "o": ["Memastikan tim hanya mengembangkan fitur yang benar-benar terbukti dibutuhkan oleh pengguna", "Memperpanjang durasi rapat tim tanpa hasil", "Menjamin produk bebas dari persaingan pasar", "Memaksa tim mengubah total bidang usaha", "Membatasi kreativitas desainer UI/UX"], "a": 0, "e": "Umpan balik konstruktif memastikan tim hanya mengembangkan fitur yang benar-benar dibutuhkan pengguna."},
+{"q": "Urutan kurva 5 tahap perkembangan usaha yang benar sesuai Bagan Perkembangan Usaha adalah:", "o": ["Perintisan -> Pertumbuhan -> Pengembangan -> Kedewasaan -> Persimpangan Strategis", "Pendirian -> Kedewasaan -> Pertumbuhan -> Penurunan -> Inovasi", "Pertumbuhan -> Perintisan -> Kedewasaan -> Penghentian -> Ekspansi", "Perintisan -> Kedewasaan -> Pertumbuhan -> Persimpangan -> Penurunan", "Ekspansi -> Perintisan -> Pertumbuhan -> Kedewasaan -> Penurunan"], "a": 0, "e": "Urutan kurva perkembangan usaha: Perintisan, Pertumbuhan, Pengembangan, Kedewasaan, Persimpangan Strategis."},
+{"q": "Fase fundamental usaha yang ditandai dengan rancangan ide bisnis, pengamanan modal awal (seed funding), dan uji validasi pasar (pain points) merupakan ciri dari tahap:", "o": ["Perintisan (Inisiasi)", "Pertumbuhan", "Kedewasaan", "Persimpangan Strategis", "Penurunan"], "a": 0, "e": "Ide bisnis, modal awal (seed funding), dan validasi pasar adalah ciri tahap Perintisan."},
+{"q": "Suatu bisnis dicirikan oleh adopsi produk yang meluas di pasar, angka penjualan naik secara eksponensial, dan arus kas mulai positif melampaui biaya operasional. Bisnis ini berada pada tahap:", "o": ["Pertumbuhan", "Perintisan", "Kedewasaan", "Kejenuhan Pasar", "Pivoting"], "a": 0, "e": "Adopsi meluas, penjualan naik eksponensial, dan arus kas positif adalah ciri tahap Pertumbuhan."},
+{"q": "Manakah indikator operasional yang menandakan bisnis telah memasuki Tahap 3: Pengembangan?", "o": ["Peningkatan skala operasional, pembentukan cabang baru (fisik/digital), dan diversifikasi lini produk/layanan", "Penjualan pertama kali pecah telur", "Pencarian ide produk di tahap sketsa kardus", "Penurunan omzet secara drastis akibat kalah bersaing", "Penghentian seluruh kegiatan promosi"], "a": 0, "e": "Tahap Pengembangan ditandai peningkatan skala operasional, cabang baru, dan diversifikasi produk atau layanan."},
+{"q": "Pada Tahap 4: Kedewasaan, kondisi finansial dan fokus manajemen usaha bergeser ke arah…", "o": ["Dominasi pangsa pasar mapan, puncak arus kas tertinggi, efisiensi biaya, dan fokus pada retensi loyalitas pelanggan", "Penambahan utang secara agresif untuk membeli tanah", "Pencarian jati diri usaha dan perombakan total logo", "Pengurangan gaji karyawan hingga 50%", "Penutupan cabang yang menguntungkan"], "a": 0, "e": "Pada tahap Kedewasaan, usaha memiliki pangsa pasar mapan dan arus kas puncak, dengan fokus pada efisiensi dan retensi pelanggan."},
+{"q": "Saat bisnis mengalami kejenuhan pasar di tahap akhir kurva, keputusan strategis apakah yang wajib diambil agar perusahaan tidak mengalami penurunan (decline)?", "o": ["Melakukan Pembaruan (Pivoting) melalui inovasi produk radikal, pembaruan model bisnis, atau rebranding untuk membuat kurva pertumbuhan baru", "Membiarkan operasional berjalan tanpa perubahan", "Menjual seluruh saham perusahaan dengan harga murah", "Menyalahkan konsumen yang jenuh", "Mengubah seluruh laporan keuangan menjadi fiktif"], "a": 0, "e": "Saat pasar jenuh, usaha perlu melakukan pembaruan (pivoting) lewat inovasi produk, model bisnis, atau rebranding."},
+{"q": "Pasangan jenis bagan visual dan fungsi analisis performa bisnis yang tepat adalah:\n(1) Bagan Garis (Line Chart): Melacak tren indikator secara berkelanjutan lintas waktu\n(2) Bagan Batang (Bar Chart): Memfasilitasi evaluasi komparatif kuantitatif antarcabang/entitas\n(3) Bagan Lingkaran (Pie Chart): Membedah komposisi proporsi dan pangsa pasar (total 100%)\n(4) Bagan Kombinasi: Menggabungkan dua metrik berbeda (garis & batang) untuk analisis korelasional", "o": ["(1), (2), (3), dan (4) benar", "(1) dan (3) benar", "(2) dan (4) benar", "(1) saja benar", "Semua salah"], "a": 0, "e": "Semua pasangan bagan dan fungsinya tepat, jadi pernyataan (1) sampai (4) benar."},
+{"q": "Manajemen ingin membandingkan angka omzet penjualan bulanan (metrik batang) sekaligus melihat tren pertumbuhan persentase keuntungan (metrik garis) dalam satu jendela grafik. Bagan visual yang paling tepat adalah:", "o": ["Bagan Kombinasi (Combination Chart)", "Bagan Lingkaran (Pie Chart)", "Bagan Tahapan (Flowchart)", "Bagan Garis tunggal", "Diagram Pohon"], "a": 0, "e": "Menggabungkan metrik batang (omzet) dan garis (persentase keuntungan) dalam satu grafik memakai Bagan Kombinasi."},
+{"q": "Bagan Tahapan (Flowchart) dalam instrumen visual performa bisnis paling ideal digunakan untuk…", "o": ["Memetakan alur proses operasional bisnis dan merancang roadmap langkah demi langkah", "Menghitung ROI laba bersih", "Menampilkan pangsa pasar persentase", "Membandingkan gaji antar pegawai", "Mencatat akun debit kredit"], "a": 0, "e": "Flowchart paling ideal untuk memetakan alur proses operasional dan roadmap langkah demi langkah."},
+{"q": "Empat nilai strategis utama pemodelan data bagi manajemen perusahaan adalah…", "o": ["Monitoring Kinerja, Evaluasi Objektif, Pengambilan Keputusan, dan Komunikasi Eksternal (Investor)", "Penghindaran Pajak, Efisiensi Gaji, Pengurangan Karyawan, dan Penutupan Cabang", "Pembelian Aset, Penambahan Utang, Spekulasi Pasar, dan Manipulasi Kas", "Pembuatan Ads, Perekrutan Sales, Pembayaran Bunga, dan Pembagian Dividen", "Semua jawaban salah"], "a": 0, "e": "Empat nilai strategis pemodelan data: monitoring kinerja, evaluasi objektif, pengambilan keputusan, dan komunikasi eksternal."},
+{"q": "Manakah yang merupakan rumus dari Current Ratio?", "o": ["Current Ratio = Current Assets : Current Liabilities", "Current Ratio = Current Liabilities : Current Assets", "Current Ratio = (Current Assets — Inventory) : Current Liabilities", "Current Ratio = Current Liabilities : (Current Assets — Inventory)", "Current Ratio = Current Assets x Current Liabilities"], "a": 0, "e": "Current Ratio = Current Assets : Current Liabilities."},
+{"q": "PT ABC memiliki current aset Rp 15.000.000 dan current liabilities Rp 10.000.000. Berapakah current ratio?", "o": ["2", "2,5", "1 ,5", "1 ,3", "1"], "a": 2, "e": "Current ratio = 15.000.000 : 10.000.000 = 1,5."},
+{"q": "Laporan Keuangan yang menggambarkan kekayaan perusahaan adalah …", "o": ["Laporan Arus Kas", "Neraca", "Laporan Laba/Rugi", "LaporanPerubahanModal", "Laporan keuangan"], "a": 1, "e": "Neraca menggambarkan kekayaan (posisi keuangan) perusahaan pada suatu waktu."},
+{"q": "Tanah dan bangunan yang dimiliki oleh perusahaan temasuk pada aset jenis apa?", "o": ["AsetLancar", "Aset Berharga", "Aset Tetap", "Aset Bersama", "AsetJangka Pendek"], "a": 2, "e": "Tanah dan bangunan dimiliki dalam jangka panjang, sehingga termasuk aset tetap."},
+{"q": "Rasio yang dapat digunakan untuk mengukur tingkat kesehatan perusahaan dalam jangka pendek adalah …", "o": ["RasioProfitabilitas", "Rasio Solvabilitas", "Rasio Likuiditas", "RasioRentabilitas", "RasioAktivitas"], "a": 2, "e": "Rasio likuiditas mengukur kemampuan perusahaan memenuhi kewajiban jangka pendek."},
+{"q": "Akun-akunyang terdapatdalamlaporan neracasuatu perusahaan adalah ..…", "o": ["Sewa dibayar di muka, modal pemilik, kas, peralatan,utang bank, akumulasi penyusutan", "Pendapatanditerimadimuka, piutang, bebansewa, piutang usaha, utang karyawan", "Pendapatan sewa, beban sewa, beban penyusutan, utang bank, modal pemilik", "Pendapatanditerimadimuka,gaji karyawan,sewa dibayar di muka, modal pemilikbank", "Pendapatan sewa, modal pemilik, kas, peralatan, utang bank, akumulasi penyusutan"], "a": 0, "e": "Akun neraca terdiri dari aset, kewajiban, dan modal: sewa dibayar di muka, modal pemilik, kas, peralatan, utang bank, akumulasi penyusutan."},
+{"q": "Informasi yang dapat digunakan untuk mengetahui kemampuan perusahaan dalam menghasilkan keuntungan dilaporkan dalam...", "o": ["laporan aruskas", "laporanrekening koran", "laporanlaba/rugi", "laporanperubahanmodal", "laporan neraca"], "a": 2, "e": "Kemampuan menghasilkan keuntungan dilaporkan dalam laporan laba/rugi."},
+{"q": "Suatu cara untuk mengetahui volume penjualan minimum agar suatu usaha tidak menderita kerugian, tetapi juga tidak mendapat laba adalah …", "o": ["EconomicOrderQuantity", "PriceEarningRatio", "Debtto EquityRatio", "BreakEven PointAnalysis", "SWOT Analysis"], "a": 3, "e": "Volume penjualan minimum agar tidak rugi dan tidak untung dihitung dengan Break Even Point Analysis."},
+{"q": "Data perusahaan angkutan Selamat sebagai berikut.\n• Beban Gaji Rp30.000.000\n• Pendapatan Komisi Rp 3.350.000\n• Beban Listrik, Air dan Telepon Rp 2.350.000\n• Pendapatan Jasa Rp45.000.000\n• Beban Asuransi Rp 5.000.000\n• Beban sewa Rp1 0.000.000\n• Pengambilan pribadi Rp 2.500.000\n• Beban lain-lain Rp 500.000\nDari data di atas besarnya laba/rugi adalah . . .", "o": ["Rugi Rp.2.500.000", "Laba Rp.2.500.000", "LabaRp.1.000.000", "RugiRp.1.000.000", "Laba Rp.500.000"], "a": 4, "e": "Pendapatan 45.000.000 + 3.350.000 = 48.350.000. Beban 30.000.000 + 2.350.000 + 5.000.000 + 10.000.000 + 500.000 = 47.850.000. Laba = 500.000 (pengambilan pribadi bukan beban)."},
+{"q": "Perhitungan modal akhir dalam laporan perubahan modal…", "o": ["modal awal+laba atau-rugi-prive", "saldo awal+laba rugi+prive", "modal awal+laba-kas", "modalawal-laba-kas", "saldo awal-laba rugi-prive"], "a": 0, "e": "Modal akhir = modal awal + laba (atau - rugi) - prive."},
+{"q": "Sebuah daftaryang menggambarkan sebab-sebabadanya perubahan-perubahan yang timbul dalam modal pemilikselama periode akuntansi yang telah dilalui adalah…", "o": ["Neraca", "Perhitunganlabarugi", "Laporanperubahan modal", "LaporanArusKas", "Laporankeuangan"], "a": 2, "e": "Laporan perubahan modal menjelaskan sebab-sebab perubahan modal pemilik selama periode tertentu."},
+{"q": "Apakah nama lain dari Arus Kas?", "o": ["Financial performance", "Financial position", "Cash flow", "Pettycash", "semuajawabanbenar"], "a": 2, "e": "Arus Kas dalam bahasa Inggris adalah Cash Flow."},
+{"q": "Diketahui sebagian data perusahaan adalah sebagai berikut :\n• Pendapatan Rp 5.000.000\n• Beban 1 tahun Rp 800.000\n• Modal 1 Januari Rp1 0.000.000\nBerdasarkan data diatas, maka laba rugi per 31 Desember adalah .…", "o": ["Rp5.200.000", "Rp6.800.000", "Rp1.500.000", "Rp4.200.000", "Rp6.200.000"], "a": 3, "e": "Laba = pendapatan 5.000.000 - beban 800.000 = 4.200.000. Modal awal tidak ikut dihitung."},
+{"q": "Untuk menyiapkan laporan keuangan secara lengkap dan benar, maka laporan yang pertama kali harus dibuat adalah ..…", "o": ["Tidak perlu berurutan, laporan keuangan mana saja dapat dibuat terlebih dahulu", "Laporan arus kas", "LaporanLabaRugi Periodeberjalan", "Laporanperubahanposisikeuangan", "LaporanPosisi Keuangan"], "a": 2, "e": "Urutan penyusunan: laporan laba rugi dulu, lalu perubahan modal, neraca, dan arus kas."},
+{"q": "Perbedaan mendasar antara Etika Kerja dan Budaya Kerja adalah…", "o": ["Etika Kerja adalah prinsip moral dan standar profesionalisme, sedangkan Budaya Kerja adalah sistem nilai, norma, dan kebiasaan bersama yang membentuk pola interaksi tim", "Etika Kerja berlaku untuk buruh, Budaya Kerja untuk direktur", "Etika Kerja tertulis di undang-undang, Budaya Kerja dibuat oleh pelanggan", "Etika Kerja memicu konflik, Budaya Kerja memangkas inovasi", "Keduanya tidak memiliki hubungan dalam organisasi"], "a": 0, "e": "Etika Kerja adalah prinsip moral dan standar profesionalisme, sedangkan Budaya Kerja adalah sistem nilai dan norma bersama dalam organisasi."},
+{"q": "Pilar budaya kerja \"Rasa Aman Psikologis\" (Psychological Safety) menghasilkan dampak positif pada tim berupa…", "o": ["Keberanian anggota tim menyampaikan ide kreatif dan mengakui kesalahan tanpa takut dihakimi atau dihukum", "Karyawan bebas datang terlambat tanpa sanksi", "Manajemen tidak perlu melakukan evaluasi kinerja", "Karyawan bebas mengabaikan target perusahaan", "Pemimpin mengambil seluruh keputusan secara sepihak"], "a": 0, "e": "Rasa aman psikologis membuat anggota tim berani menyampaikan ide dan mengakui kesalahan tanpa takut dihakimi."},
+{"q": "Pada studi kasus perusahaan \"GayaKreatif\", pemilik memaksakan target tinggi tanpa menambah tim, komunikasi memburuk, desainer mengundurkan diri, dan kualitas produk menurun.\nFenomena ini menandakan terjadi perubahan budaya ke arah…", "o": ["Lingkungan Toksik (Toxic Workplace) yang menyebabkan stagnasi ide, konflik tinggi, dan turnover talenta tinggi", "Budaya Kerja Inovatif yang adaptif", "Budaya Kekeluargaan yang harmonis", "Peningkatan efisiensi operasional", "Keberhasilan ekspansi pasar"], "a": 0, "e": "Target tinggi tanpa tambahan tim, komunikasi buruk, dan resign massal adalah ciri lingkungan kerja toksik."},
+{"q": "Organisasi yang berfokus pada kepatuhan pada prosedur standar formal, aturan kaku, dan struktur hirarki birokrasi tergolong memiliki model..", "o": ["Budaya Hirarki", "Budaya Inovatif", "Budaya Kekeluargaan", "Budaya Hasil", "Budaya Bebas"], "a": 0, "e": "Fokus pada prosedur standar, aturan kaku, dan hierarki birokrasi adalah ciri Budaya Hirarki."},
+{"q": "Model Budaya Kerja yang menekankan pada eksperimentasi cepat, kreativitas, kebebasan mencoba ide baru, dan adaptabilitas tinggi dinamakan…", "o": ["Budaya Inovatif", "Budaya Hirarki", "Budaya Hasil", "Budaya Kekeluargaan", "Budaya Konservatif"], "a": 0, "e": "Eksperimen cepat, kreativitas, dan kebebasan mencoba ide baru adalah ciri Budaya Inovatif."},
+{"q": "Manakah manfaat strategis dari penerapan Budaya Kerja Positif dalam perusahaan?\n(1) Efisiensi Tinggi (memangkas konflik destruktif)\n(2) Retensi Talenta (meningkatkan loyalitas anggota tim)\n(3) Akselerasi Inovasi (mempercepat lahirnya gagasan baru)\n(4) Reputasi Kokoh (memperkuat kepercayaan konsumen)", "o": ["(1), (2), (3), dan (4) benar", "(1) dan (3) benar", "(2) dan (4) benar", "(1) saja benar", "Semua salah"], "a": 0, "e": "Budaya kerja positif memberi efisiensi, retensi talenta, akselerasi inovasi, dan reputasi kokoh. Keempatnya benar."},
+{"q": "CV Tunas Jaya merencanakan produksi meja sekolah dengan memperhatikan jumlah tenaga kerja, bahan baku, dan target permintaan. Akibatnya semua pesanan dapat terpenuhi sesuai kontrak dengan pemerintah daerah. Manfaat perencanaan produksi yang paling tepat adalah…", "o": ["Membantu mencapai tujuan produksi", "Memudahkan pengendalian kualitas", "Mengurangi biaya produksi", "Mengurangi variasi produk", "Meningkatkan hubungan antar karyawan"], "a": 0, "e": "Perencanaan produksi membuat semua pesanan terpenuhi sesuai kontrak, yaitu membantu mencapai tujuan produksi."},
+{"q": "Seorang wirausaha melihat peluang bisnis laundry di dekat kampus. Alasannya, banyak mahasiswa tinggal di kos-kosan dan sibuk kuliah. Analisis yang dilakukan berdasarkan…", "o": ["Modal dan tenaga kerja", "Lokasi dan kebutuhan konsumen", "Harga dan pesaing", "Promoi dan distribusi", "Produk dan inovasi"], "a": 1, "e": "Peluang laundry dekat kampus dianalisis dari lokasi dan kebutuhan konsumen (mahasiswa kos yang sibuk)."},
+{"q": "Logo unik yang membedakan sepatu olahraga tertentu dari merek lain termasuk perlindungan HAKI jenis…", "o": ["Paten", "Merek", "Desain industri", "Hak cipta", "Rahasia dagang"], "a": 1, "e": "Logo yang membedakan produk dari merek lain dilindungi sebagai Merek."},
+{"q": "Seorang wirausaha lokal berhasil membuat produk kerajinan yang inovatif dan mampu bersaing dengan produk impor. Hal ini menunjukkan manfaat peluang usaha kreatif dan inovatif yaitu…", "o": ["Membuka lapangan pekerjaan baru", "Memberikan solusi kebutuhan masyarakat", "Meningkatkan daya saing produk lokal", "Memberikan keuntungan ekonomi", "Mendorong pertumbuhan ekonomi"], "a": 2, "e": "Produk lokal yang bisa bersaing dengan produk impor menunjukkan peningkatan daya saing produk lokal."},
+{"q": "Suatu kelompok menetapkan Total Biaya Prototipe (HPP) sebesar Rp350.000. Jika kelompok menyepakati margin keuntungan sebesar 20%, berapakah harga jual produk prototipe tersebut?", "o": ["Rp370.000", "Rp400.000", "Rp420.000", "Rp440.000", "Rp450.000"], "a": 2, "e": "Harga jual = 350.000 + 20% x 350.000 = 420.000."},
+{"q": "Tim proyek membagi pekerjaan pembuatan prototipe sebagai berikut:\n• Pemrograman: 1 orang teknisi selama 4 jam dengan tarif Rp25.000/jam.\n• Perakitan: 2 orang perakit selama 3 jam dengan tarif Rp15.000/jam per orang.\nBerapakah Subtotal Biaya Tenaga Kerja Langsung (Direct Labor) tersebut?", "o": ["Rp150.000", "Rp175.000", "Rp190.000", "Rp200.000", "Rp210.000"], "a": 2, "e": "Pemrograman 4 x 25.000 = 100.000. Perakitan 2 x 3 x 15.000 = 90.000. Total 190.000."},
+{"q": "Berkembangnya teknologi digital membuat masyarakat lebih suka belanja online dibandingkan ke toko fisik. Seorang siswa SMK membuat toko online di marketplace. Berdasarkan sumber peluang usaha, hal ini dikategorikan sebagai…", "o": ["Perubahan gaya hidup masyarakat", "Perkembangan teknologi", "Kebutuhan yang belum terpenuhi", "Sumber daya alam sekitar", "Masalah soasial yang membutuhkan solusi"], "a": 1, "e": "Peluang usaha toko online muncul dari perkembangan teknologi digital."}
+];
+var i=0,score=0,done=false,missed=[],sel=[];
+function multi(d){return Array.isArray(d.a)}
+var $=function(id){return document.getElementById(id)};
+function render(){
+  var d=Q[i];done=false;sel=[];
+  $("count").textContent="Soal "+(i+1)+" dari "+Q.length;
+  $("pts").textContent="Benar: "+score;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("prompt").textContent=d.q;
+  var box=$("opts");box.textContent="";
+  d.o.forEach(function(t,k){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    var l=document.createElement("b");l.textContent=String.fromCharCode(65+k);
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(l);b.appendChild(s);
+    b.addEventListener("click",function(){if(multi(d))toggle(k,b);else pick(k)});
+    box.appendChild(b);
+  });
+  $("hint").hidden=true;$("fb").hidden=true;$("next").hidden=true;
+  $("hintBtn").hidden=!d.h;$("check").hidden=!multi(d);
+  $("next").textContent=i===Q.length-1?"Lihat hasil":"Lanjut";
+}
+function toggle(k,b){
+  if(done)return;var p=sel.indexOf(k);
+  if(p<0){sel.push(k);b.classList.add("sel")}else{sel.splice(p,1);b.classList.remove("sel")}
+}
+function feedback(right){
+  var d=Q[i];
+  if(!right)missed.push(i);else score++;
+  $("pts").textContent="Benar: "+score;
+  var fb=$("fb");fb.className="fb "+(right?"ok":"bad");fb.textContent="";
+  var st=document.createElement("strong");st.textContent=right?"Benar.":"Belum tepat.";
+  fb.appendChild(st);fb.appendChild(document.createTextNode(d.e));
+  fb.hidden=false;$("hint").hidden=true;$("hintBtn").hidden=true;$("check").hidden=true;$("next").hidden=false;$("next").focus();
+}
+function pick(k){
+  if(done)return;done=true;
+  var d=Q[i],btns=$("opts").children,right=k===d.a;
+  for(var n=0;n<btns.length;n++){btns[n].disabled=true;if(n===d.a)btns[n].classList.add("ok")}
+  if(!right)btns[k].classList.add("bad");
+  feedback(right);
+}
+$("check").addEventListener("click",function(){
+  if(done||!sel.length)return;done=true;
+  var d=Q[i],btns=$("opts").children;
+  var right=sel.length===d.a.length&&d.a.every(function(x){return sel.indexOf(x)>-1});
+  for(var n=0;n<btns.length;n++){
+    btns[n].disabled=true;btns[n].classList.remove("sel");
+    if(d.a.indexOf(n)>-1)btns[n].classList.add("ok");else if(sel.indexOf(n)>-1)btns[n].classList.add("bad");
+  }
+  feedback(right);
+});
+$("hintBtn").addEventListener("click",function(){
+  var h=$("hint");h.textContent=Q[i].h;h.hidden=false;
+});
+$("next").addEventListener("click",function(){
+  i++;if(i<Q.length)render();else finish();
+});
+function finish(){
+  $("quiz").hidden=true;$("result").hidden=false;
+  $("final").textContent=score+" / "+Q.length;
+  var p=score/Q.length;
+  $("verdict").textContent=p===1?"Sempurna. Semua jawaban benar.":p>=0.75?"Bagus. Tinggal rapikan beberapa poin di bawah.":"Pelajari lagi poin di bawah, lalu coba ulang.";
+  var ul=$("miss");ul.textContent="";
+  missed.forEach(function(n){
+    var li=document.createElement("li");
+    li.appendChild(document.createTextNode(Q[n].q));
+    var s=document.createElement("span");var a=Q[n].a;s.textContent="Jawaban: "+(Array.isArray(a)?a.map(function(x){return Q[n].o[x]}).join("; "):Q[n].o[a]);
+    li.appendChild(s);ul.appendChild(li);
+  });
+  window.scrollTo(0,0);
+}
+$("again").addEventListener("click",function(){
+  i=0;score=0;missed=[];$("result").hidden=true;$("quiz").hidden=false;render();
+});
+render();
+</script>
+</body>
+</html>

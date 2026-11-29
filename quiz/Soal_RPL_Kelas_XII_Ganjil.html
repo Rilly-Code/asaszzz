@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soal RPL Kelas XII Ganjil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F2F3F9;--surface:#FFFFFF;--ink:#1B1D2A;--muted:#5D6178;--line:#D9DBE8;
+  --accent:#4F5BA6;--accent-ink:#FFFFFF;--ok:#1E7F5C;--ok-bg:#E3F4EC;--bad:#B3372F;--bad-bg:#FBE8E6;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14151F;--surface:#1D1F2E;--ink:#ECEDF6;--muted:#A3A7BF;--line:#33364B;
+    --accent:#8F9BE6;--accent-ink:#14151F;--ok:#5FD3A0;--ok-bg:#16332A;--bad:#FF8F86;--bad-bg:#3A1E1D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14151F;--surface:#1D1F2E;--ink:#ECEDF6;--muted:#A3A7BF;--line:#33364B;
+  --accent:#8F9BE6;--accent-ink:#14151F;--ok:#5FD3A0;--ok-bg:#16332A;--bad:#FF8F86;--bad-bg:#3A1E1D;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.875rem;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.q{font-size:1.125rem;font-weight:700;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt b{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--accent)}
+.opt.sel b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad b{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hint,.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem}
+.hint{background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+.fb.ok{background:var(--ok-bg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:4px solid var(--bad)}
+.fb strong{display:block;margin-bottom:2px}
+.score{font-size:3rem;font-weight:700;line-height:1;margin:4px 0 8px}
+.miss{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.miss li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.miss li span{display:block;color:var(--ok);font-weight:700;margin-top:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Soal RPL Kelas XII (Ganjil)</h1>
+  <p class="sub">20 soal: PHP, form, dan basis data MySQL/MariaDB</p>
+  <div id="quiz">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="count"></span><span id="pts"></span></div>
+    <div class="card">
+      <p class="q" id="prompt"></p>
+      <div class="opts" id="opts"></div>
+      <div class="hint" id="hint" hidden></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="row">
+        <button class="btn ghost" id="hintBtn" type="button">Lihat petunjuk</button>
+        <button class="btn" id="check" type="button" hidden>Periksa jawaban</button>
+        <button class="btn" id="next" type="button" hidden>Lanjut</button>
+      </div>
+    </div>
+  </div>
+  <div id="result" class="card" hidden>
+    <p class="sub" style="margin:0">Skor akhir</p>
+    <div class="score" id="final"></div>
+    <p id="verdict" style="margin:0"></p>
+    <ul class="miss" id="miss"></ul>
+    <div class="row"><button class="btn" id="again" type="button">Ulangi kuis</button></div>
+  </div>
+</main>
+<script>
+var Q=[
+{"q": "Berikut ini yang termasuk web browser adalah ….", "o": ["Google Chrome", "Microsoft Word", "Paint", "Zoom", "Command Prompt"], "a": 0, "e": "Google Chrome adalah web browser. Word, Paint, Zoom, dan Command Prompt bukan peramban web."},
+{"q": "Sintaks pembuka dan penutup standar yang digunakan untuk menandai blok program PHP adalah ....", "o": ["<script> dan <\/script>", "<?php dan ?>", "<% dan %>", "<?php dan <!?>", "<html_php> dan <\/html_php>"], "a": 1, "e": "Kode PHP ditulis di antara tag pembuka <?php dan tag penutup ?>."},
+{"q": "Untuk menjalankan tools phpmyadmin pada local server, yang harus diketik pada alamat browser adalah ....", "o": ["localhost/namafolder", "C:\\xampp\\phpmyadmin", "localhost/phpmyadmin", "localhost/apache/phpmyadmin", "localhost/htdocs/phpmyadmin"], "a": 2, "e": "phpMyAdmin dibuka lewat browser di alamat localhost/phpmyadmin, dengan Apache dan MySQL aktif di XAMPP."},
+{"q": "MariaDB berfungsi sebagai sistem manajemen database. Banyak cara untuk menjalankan MySQL, salah satunya melalui command prompt (CMD) di windows dengan cara ....", "o": ["PHPMyAdmin -u root -p", "apt install mariadb-server", "mysql -u root -p", "mariadb -u root -p", "./mysql -u root -p"], "a": 2, "e": "Perintah mysql -u root -p: opsi -u untuk username dan -p untuk meminta password."},
+{"q": "Jenis dari interface database ada 2 yaitu ....", "o": ["CLI dan GUI", "HCI dan GUI", "CLI dan HCI", "UI dan UX", "CLI dan UX"], "a": 0, "e": "Interface database ada dua: CLI (Command Line Interface) dan GUI (Graphical User Interface)."},
+{"q": "Fungsi bawaan PHP yang digunakan untuk menampilkan informasi detail mengenai tipe data beserta nilai variabel adalah ....", "o": ["print_r()", "var_dump()", "echo_type()", "check_var()", "get_datatype()"], "a": 1, "e": "var_dump() menampilkan tipe data sekaligus nilai variabel, sedangkan print_r() hanya menampilkan nilainya."},
+{"q": "Merupakan sebuah tempat yang digunakan untuk menyimpan halaman-halaman web disebut ....", "o": ["Hosting", "Web", "PHP", "HTML", "Internet"], "a": 0, "e": "Hosting adalah tempat menyimpan file-file halaman web agar bisa diakses lewat internet."},
+{"q": "Kode untuk mencetak output ‘Hello World’ di bahasa pemrograman PHP adalah ....", "o": ["echo \"Hello World\";", "System.out.print(\"Hello World\");", "document.write(\"Hello World\")", "cout<<\"Hello World\";", "cout<<\"sytem\";"], "a": 0, "e": "Di PHP, teks dicetak dengan echo, misalnya echo \"Hello World\";"},
+{"q": "Perhatikan kode PHP: $x = 5; $y = ++$x; echo \"x: $x, y: $y\";. Output yang dihasilkan adalah ....", "o": ["x: 5, y: 5", "x: 6, y: 5", "x: 5, y: 6", "x: 6, y: 6", "x: 6, y: 0"], "a": 3, "e": "++$x menambah $x menjadi 6 terlebih dahulu, lalu nilainya (6) diberikan ke $y. Hasilnya x: 6, y: 6."},
+{"q": "Pada struktur switch-case di PHP, perintah yang digunakan untuk menghentikan pemeriksaan kasus dan keluar dari blok switch adalah ....", "o": ["stop", "exit", "break", "continue", "default"], "a": 2, "e": "break menghentikan pemeriksaan case dan keluar dari blok switch."},
+{"q": "Kepanjangan dari PHP adalah…", "o": ["Private Home Page", "Personal Hypertext Processor", "PHP: Hypertext Preprocessor", "Personal Home Program", "Private Hypertext Page"], "a": 2, "e": "PHP adalah singkatan rekursif dari PHP: Hypertext Preprocessor."},
+{"q": "CRUD adalah singkatan yang berasal dari ….", "o": ["Create Read Upper Delete", "Create Read Update Delete", "Create Read Update Destroy", "Cancel Read Update Database", "Controls Regulation Update Delete"], "a": 1, "e": "CRUD = Create, Read, Update, Delete."},
+{"q": "Perintah SQL seperti INSERT, UPDATE, dan DELETE dikategorikan ke dalam kelompok ....", "o": ["DDL", "DML", "DQL", "DCL", "TCL"], "a": 1, "e": "INSERT, UPDATE, dan DELETE termasuk DML (Data Manipulation Language) karena memanipulasi isi data."},
+{"q": "Apa fungsi dari query JOIN?", "o": ["Memisahkan beberapa tabel", "Menggabungkan beberapa tabel menjadi sebuah tabel gabungan", "Menyeleksi beberapa tabel menjadi suatu tabel baru", "Merubah beberapa tabel menjadi suatu tabel baru", "Menghapus beberapa tabel yang telah menjadi satu"], "a": 1, "e": "JOIN menggabungkan beberapa tabel menjadi satu tabel gabungan berdasarkan kolom yang berelasi."},
+{"q": "phpMyAdmin dapat diakses pada …", "o": ["Aplikasi desktop khusus tanpa browser", "Browser web dengan koneksi ke server database", "Aplikasi mobile untuk Android dan iOS secara offine", "Command line interface (CLI) di server Linux saja", "Semua jenis perangkat tanpa koneksi jaringan"], "a": 1, "e": "phpMyAdmin berbasis web, jadi diakses lewat browser dengan koneksi ke server database."},
+{"q": "Urutan parameter yang dimasukkan ke dalam fungsi mysqli_connect() untuk koneksi ke database secara berturut-turut adalah ....", "o": ["host, password, username, nama_database", "host, username, password, nama_database", "nama_database, host, username, password", "username, password, host, nama_database", "host, nama_database, username, password"], "a": 1, "e": "Urutan parameter mysqli_connect(): host, username, password, nama_database."},
+{"q": "Fungsi dari variabel $query setelah mengeksekusi mysqli_query($db, $sql) adalah ....", "o": ["Menyimpan pesan error.", "Menyimpan objek hasil (result set) dari eksekusi perintah SQL.", "Mengubah data menjadi PDF.", "Menghapus tabel dari database.", "Menampilkan langsung tabel ke HTML."], "a": 1, "e": "Variabel $query menyimpan objek hasil (result set) dari eksekusi perintah SQL."},
+{"q": "Perintah SQL yang benar untuk menambahkan kolom baru kategori VARCHAR(50) ke tabel menu yang sudah ada adalah ....", "o": ["ALTER TABLE menu ADD kategori VARCHAR(50);", "UPDATE TABLE menu ADD COLUMN kategori VARCHAR(50);", "INSERT INTO menu (kategori) VALUES ('VARCHAR(50)');", "MODIFY TABLE menu ADD kategori VARCHAR(50);", "CHANGE TABLE menu ADD kategori VARCHAR(50);"], "a": 0, "e": "Menambah kolom ke tabel yang sudah ada memakai ALTER TABLE ... ADD."},
+{"q": "Penggabungan dua atau lebih tabel relasional dilakukan dengan klausa JOIN. Manakah pernyataan berikut yang benar mengenai karakteristik jenis-jenis JOIN? (Pilih semua jawaban yang benar!)", "o": ["INNER JOIN hanya mengembalikan baris data yang memiliki kecocokan nilai relasi di kedua belah pihak tabel.", "LEFT JOIN mengambil seluruh data dari tabel kiri dan menampilkan nilai NULL untuk kolom tabel kanan yang tidak cocok.", "RIGHT JOIN hanya menampilkan data dari tabel kiri yang memiliki pasangan di tabel kanan dan mengabaikan tabel kanan.", "Penggabungan lebih dari dua tabel dapat dilakukan dengan merangkaikan beberapa klausa JOIN secara berurutan dalam satu query.", "Jika dua tabel tidak memiliki kolom Foreign Key, perintah INNER JOIN akan otomatis membuatkan kolom kunci baru."], "a": [0, 1, 3], "e": "Pernyataan 1, 2, dan 4 benar. RIGHT JOIN justru mengambil seluruh data tabel kanan, dan INNER JOIN tidak pernah membuat kolom kunci baru."},
+{"q": "Atribut action=\"\" dalam tag <form> digunakan untuk …", "o": ["Menentukan metode pengiriman data seperti GET atau POST", "Menentukan alamat tujuan tempat data formulir dikirimkan", "Menentukan jenis input yang akan dikirimkan ke server", "Menentukan tampilan form di halaman web", "Menentukan apakah form akan disimpan otomatis atau tidak"], "a": 1, "e": "Atribut action menentukan alamat tujuan pengiriman data formulir. Metode GET atau POST diatur atribut method."}
+];
+var i=0,score=0,done=false,missed=[],sel=[];
+function multi(d){return Array.isArray(d.a)}
+var $=function(id){return document.getElementById(id)};
+function render(){
+  var d=Q[i];done=false;sel=[];
+  $("count").textContent="Soal "+(i+1)+" dari "+Q.length;
+  $("pts").textContent="Benar: "+score;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("prompt").textContent=d.q;
+  var box=$("opts");box.textContent="";
+  d.o.forEach(function(t,k){
+    var b=document.createElement("button");b.type="button";b.className="opt";
+    var l=document.createElement("b");l.textContent=String.fromCharCode(65+k);
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(l);b.appendChild(s);
+    b.addEventListener("click",function(){if(multi(d))toggle(k,b);else pick(k)});
+    box.appendChild(b);
+  });
+  $("hint").hidden=true;$("fb").hidden=true;$("next").hidden=true;
+  $("hintBtn").hidden=!d.h;$("check").hidden=!multi(d);
+  $("next").textContent=i===Q.length-1?"Lihat hasil":"Lanjut";
+}
+function toggle(k,b){
+  if(done)return;var p=sel.indexOf(k);
+  if(p<0){sel.push(k);b.classList.add("sel")}else{sel.splice(p,1);b.classList.remove("sel")}
+}
+function feedback(right){
+  var d=Q[i];
+  if(!right)missed.push(i);else score++;
+  $("pts").textContent="Benar: "+score;
+  var fb=$("fb");fb.className="fb "+(right?"ok":"bad");fb.textContent="";
+  var st=document.createElement("strong");st.textContent=right?"Benar.":"Belum tepat.";
+  fb.appendChild(st);fb.appendChild(document.createTextNode(d.e));
+  fb.hidden=false;$("hint").hidden=true;$("hintBtn").hidden=true;$("check").hidden=true;$("next").hidden=false;$("next").focus();
+}
+function pick(k){
+  if(done)return;done=true;
+  var d=Q[i],btns=$("opts").children,right=k===d.a;
+  for(var n=0;n<btns.length;n++){btns[n].disabled=true;if(n===d.a)btns[n].classList.add("ok")}
+  if(!right)btns[k].classList.add("bad");
+  feedback(right);
+}
+$("check").addEventListener("click",function(){
+  if(done||!sel.length)return;done=true;
+  var d=Q[i],btns=$("opts").children;
+  var right=sel.length===d.a.length&&d.a.every(function(x){return sel.indexOf(x)>-1});
+  for(var n=0;n<btns.length;n++){
+    btns[n].disabled=true;btns[n].classList.remove("sel");
+    if(d.a.indexOf(n)>-1)btns[n].classList.add("ok");else if(sel.indexOf(n)>-1)btns[n].classList.add("bad");
+  }
+  feedback(right);
+});
+$("hintBtn").addEventListener("click",function(){
+  var h=$("hint");h.textContent=Q[i].h;h.hidden=false;
+});
+$("next").addEventListener("click",function(){
+  i++;if(i<Q.length)render();else finish();
+});
+function finish(){
+  $("quiz").hidden=true;$("result").hidden=false;
+  $("final").textContent=score+" / "+Q.length;
+  var p=score/Q.length;
+  $("verdict").textContent=p===1?"Sempurna. Semua jawaban benar.":p>=0.75?"Bagus. Tinggal rapikan beberapa poin di bawah.":"Pelajari lagi poin di bawah, lalu coba ulang.";
+  var ul=$("miss");ul.textContent="";
+  missed.forEach(function(n){
+    var li=document.createElement("li");
+    li.appendChild(document.createTextNode(Q[n].q));
+    var s=document.createElement("span");var a=Q[n].a;s.textContent="Jawaban: "+(Array.isArray(a)?a.map(function(x){return Q[n].o[x]}).join("; "):Q[n].o[a]);
+    li.appendChild(s);ul.appendChild(li);
+  });
+  window.scrollTo(0,0);
+}
+$("again").addEventListener("click",function(){
+  i=0;score=0;missed=[];$("result").hidden=true;$("quiz").hidden=false;render();
+});
+render();
+</script>
+</body>
+</html>
